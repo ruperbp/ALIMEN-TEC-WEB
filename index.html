@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ALIMEN-TEC: Gestión inteligente de despensa casera, sugerencias de recetas nutritivas y educación en nutrición preventiva e inocuidad alimentaria.">
+  <title>ALIMEN-TEC | Nutrición Preventiva y Despensa Inteligente</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='10' fill='%232D6A4F'/%3E%3Cpath d='M18 8c-4.5 3.5-7 7.5-7 11.5a7 7 0 0 0 14 0C25 15.5 22.5 11.5 18 8Z' fill='%23D8F3DC'/%3E%3Cpath d='M18 13v12M18 19l3.5-3M18 21.5l-3.5-2.5' stroke='%232D6A4F' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Saltar al contenido principal</a>
+
+  <!-- Encabezado fijo (Desktop & Móvil) -->
+  <header class="app-header" role="banner">
+    <div class="header-inner">
+      <div class="brand-group">
+        <a href="#inicio" class="brand-logo" data-nav-target="inicio" aria-label="ALIMEN-TEC Inicio">
+          <span class="logo-mark" aria-hidden="true">
+            <svg viewBox="0 0 36 36" width="34" height="34" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="36" height="36" rx="10" fill="currentColor" class="logo-bg"/>
+              <path d="M18 7.5C13.2 11.2 10.5 15.4 10.5 19.6a7.5 7.5 0 0 0 15 0c0-4.2-2.7-8.4-7.5-12.1Z" fill="#EAF4EE"/>
+              <path d="M18 13v12.5M18 18.8l3.6-2.9M18 21.6l-3.4-2.5" stroke="#2D6A4F" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-name">ALIMEN-TEC</span>
+            <span class="brand-tagline">Nutrición preventiva e inocuidad en casa</span>
+          </span>
+        </a>
+      </div>
+
+      <!-- Navegación Desktop integrada -->
+      <nav class="desktop-nav" aria-label="Navegación principal">
+        <ul class="nav-list" role="tablist">
+          <li role="presentation">
+            <button type="button" class="nav-btn is-active" role="tab" id="tab-desktop-inicio" aria-selected="true" aria-controls="panel-inicio" data-tab="inicio">
+              <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1v-9.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+              <span>Inicio</span>
+            </button>
+          </li>
+          <li role="presentation">
+            <button type="button" class="nav-btn" role="tab" id="tab-desktop-ingredientes" aria-selected="false" aria-controls="panel-ingredientes" data-tab="ingredientes">
+              <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="18.5" cy="17" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+              <span>Ingredientes</span>
+            </button>
+          </li>
+          <li role="presentation">
+            <button type="button" class="nav-btn" role="tab" id="tab-desktop-recetas" aria-selected="false" aria-controls="panel-recetas" data-tab="recetas">
+              <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h11a2 2 0 0 1 2 2v13a1 1 0 0 1-1 1H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 9h7M8.5 13h7M8.5 17h4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              <span>Recetas</span>
+            </button>
+          </li>
+          <li role="presentation">
+            <button type="button" class="nav-btn" role="tab" id="tab-desktop-mas" aria-selected="false" aria-controls="panel-mas" data-tab="mas">
+              <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 10.5v5.5M12 7.5h.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              <span>Saber más</span>
+            </button>
+          </li>
+        </ul>
+      </nav>
+    </div>
+
+  </header>
+
+  <!-- Contenido principal -->
+  <main id="main-content" class="app-main">
+
+    <!-- ==================== PANTALLA 1: INICIO ==================== -->
+    <section id="panel-inicio" class="tab-panel is-active" role="tabpanel" aria-labelledby="tab-desktop-inicio">
+      <div class="panel-intro">
+        <div>
+          <h1 class="panel-title">Consulta rápida nutricional</h1>
+          <p class="panel-subtitle">Selecciona los ingredientes disponibles en tu hogar, prioriza los que deseas aprovechar hoy y consulta la ficha técnica preventiva de cada preparación.</p>
+        </div>
+        <div class="inicio-summary-badges" aria-live="polite">
+          <span class="stat-chip">
+            <strong id="inicio-stat-disponibles">0</strong> disponibles
+          </span>
+          <span class="stat-chip stat-chip--priority">
+            <strong id="inicio-stat-prioritarios">0</strong> prioritarios
+          </span>
+          <span class="stat-chip stat-chip--recipes">
+            <strong id="inicio-stat-recetas">0</strong> sugerencias
+          </span>
+        </div>
+      </div>
+
+      <!-- Layout de 3 módulos en Inicio (SIN botones para añadir) -->
+      <div class="inicio-grid">
+        <!-- Módulo 1: Despensa rápida -->
+        <article class="surface-card pantry-card" aria-labelledby="heading-despensa">
+          <div class="card-header">
+            <div>
+              <h2 id="heading-despensa" class="card-title">
+                <span class="title-icon title-icon--pantry" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 11a1.5 1.5 0 0 1-1.5 1.3H7.7A1.5 1.5 0 0 1 6.2 19L5 8Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 8V6a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                </span>
+                Despensa rápida
+              </h2>
+              <p class="card-caption">Marca disponibilidad y prioriza con la estrella los ingredientes a usar primero.</p>
+            </div>
+          </div>
+
+          <div class="pantry-controls">
+            <label class="search-field" for="pantry-search">
+              <span class="sr-only">Filtrar ingredientes en despensa rápida</span>
+              <svg class="field-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m20 20-3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              <input type="search" id="pantry-search" placeholder="Filtrar ingrediente..." autocomplete="off">
+            </label>
+            <div class="pantry-filter-row" role="group" aria-label="Filtrar despensa por estado">
+              <button type="button" class="filter-pill is-active" data-pantry-filter="all">Todos</button>
+              <button type="button" class="filter-pill" data-pantry-filter="available">En casa</button>
+              <button type="button" class="filter-pill" data-pantry-filter="priority">Prioritarios</button>
+            </div>
+          </div>
+
+          <ul id="quick-pantry-list" class="pantry-list" aria-live="polite">
+            <!-- Renderizado dinámico JS -->
+          </ul>
+        </article>
+
+        <!-- Módulo 2: Sugerencias de recetas -->
+        <article class="surface-card suggestions-card" aria-labelledby="heading-sugerencias">
+          <div class="card-header">
+            <div>
+              <h2 id="heading-sugerencias" class="card-title">
+                <span class="title-icon title-icon--recipes" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M12 3v3m0 12v3M4.9 4.9l2.1 2.1m10 10 2.1 2.1M3 12h3m12 0h3M4.9 19.1l2.1-2.1m10-10 2.1-2.1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+                </span>
+                Sugerencias de recetas
+              </h2>
+              <p class="card-caption">Ordenadas en tiempo real según tus ingredientes disponibles y prioritarios.</p>
+            </div>
+          </div>
+
+          <div id="suggestions-list" class="suggestions-list" role="listbox" aria-label="Recetas sugeridas">
+            <!-- Renderizado dinámico JS -->
+          </div>
+        </article>
+
+        <!-- Módulo 3: Ficha técnica educativa -->
+        <article class="surface-card tech-sheet-card" aria-labelledby="heading-ficha">
+          <div class="card-header">
+            <div>
+              <h2 id="heading-ficha" class="card-title">
+                <span class="title-icon title-icon--sheet" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M7 4h10a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 9h6M9 13h6M9 17h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                </span>
+                Ficha técnica
+              </h2>
+              <p class="card-caption">Detalle operativo, nutricional y sanitario de la receta seleccionada.</p>
+            </div>
+          </div>
+
+          <div id="tech-sheet-content" class="tech-sheet-body" aria-live="polite">
+            <!-- Renderizado dinámico JS -->
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== PANTALLA 2: INGREDIENTES ==================== -->
+    <section id="panel-ingredientes" class="tab-panel" role="tabpanel" aria-labelledby="tab-desktop-ingredientes" hidden>
+      <div class="panel-intro">
+        <div>
+          <h1 class="panel-title">Inventario de ingredientes</h1>
+          <p class="panel-subtitle">Administra tu catálogo casero y agrega nuevos alimentos. Cada cambio actualiza la pantalla Inicio al instante.</p>
+        </div>
+        <span class="sync-badge" aria-live="polite">Sincronizado con Inicio</span>
+      </div>
+
+      <div class="inventory-layout">
+        <!-- Formulario simple para agregar ingrediente -->
+        <aside class="surface-card form-card" aria-labelledby="heading-add-ingredient">
+          <h2 id="heading-add-ingredient" class="card-title">Agregar nuevo ingrediente</h2>
+          <p class="card-caption">Registra alimentos frescos, granos o proteínas para usarlos en tus recetas y despensa rápida.</p>
+
+          <form id="form-add-ingredient" class="clean-form" novalidate>
+            <div class="form-field">
+              <label for="ing-name">Nombre del ingrediente <span class="req">*</span></label>
+              <input type="text" id="ing-name" name="name" required maxlength="60" placeholder="Ej. Quinua blanca">
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-field">
+                <label for="ing-category">Categoría <span class="req">*</span></label>
+                <select id="ing-category" name="category" required>
+                  <option value="Verduras y Hortalizas">Verduras y Hortalizas</option>
+                  <option value="Frutas">Frutas</option>
+                  <option value="Proteínas">Proteínas</option>
+                  <option value="Cereales y Legumbres">Cereales y Legumbres</option>
+                  <option value="Lácteos y Fermentados">Lácteos y Fermentados</option>
+                  <option value="Grasas Saludables y Condimentos">Grasas Saludables y Condimentos</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="ing-unit">Presentación / Unidad</label>
+                <input type="text" id="ing-unit" name="unit" maxlength="30" placeholder="Ej. Taza, g, ud.">
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="ing-quantity">Cantidad disponible</label>
+              <input type="number" id="ing-quantity" name="quantity" min="0" step="any" placeholder="Ej. 2">
+            </div>
+
+            <div class="form-field">
+              <label for="ing-nutrition">Aporte nutricional principal <span class="req">*</span></label>
+              <input type="text" id="ing-nutrition" name="nutrition" required maxlength="140" placeholder="Ej. Proteína completa, fibra soluble y hierro">
+            </div>
+
+            <div class="form-field">
+              <label for="ing-safety">Recomendación de inocuidad / conservación</label>
+              <input type="text" id="ing-safety" name="safety" maxlength="160" placeholder="Ej. Lavar antes de cocer; envase seco">
+            </div>
+
+            <div class="form-checkboxes">
+              <label class="checkbox-label">
+                <input type="checkbox" id="ing-available" name="available" checked>
+                <span>Disponible ahora en mi despensa</span>
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" id="ing-priority" name="priority">
+                <span>Marcar como prioritario (consumir pronto)</span>
+              </label>
+            </div>
+
+            <p id="ing-form-feedback" class="form-feedback" role="status" aria-live="polite"></p>
+
+            <button type="submit" class="btn-primary btn-full">
+              <svg viewBox="0 0 24 24" class="btn-icon" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              Agregar al inventario
+            </button>
+          </form>
+        </aside>
+
+        <!-- Lista completa de ingredientes -->
+        <div class="surface-card list-card" aria-labelledby="heading-list-ingredients">
+          <div class="list-toolbar">
+            <div>
+              <h2 id="heading-list-ingredients" class="card-title">Catálogo completo (<span id="ingredients-total-count">0</span>)</h2>
+              <p class="card-caption">Alterna disponibilidad o prioridad directamente desde el inventario.</p>
+            </div>
+            <div class="toolbar-filters">
+              <label class="search-field" for="ing-inventory-search">
+                <span class="sr-only">Buscar en inventario de ingredientes</span>
+                <svg class="field-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m20 20-3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                <input type="search" id="ing-inventory-search" placeholder="Buscar ingrediente..." autocomplete="off">
+              </label>
+              <select id="ing-category-filter" aria-label="Filtrar ingredientes por categoría">
+                <option value="all">Todas las categorías</option>
+                <option value="Verduras y Hortalizas">Verduras y Hortalizas</option>
+                <option value="Frutas">Frutas</option>
+                <option value="Proteínas">Proteínas</option>
+                <option value="Cereales y Legumbres">Cereales y Legumbres</option>
+                <option value="Lácteos y Fermentados">Lácteos y Fermentados</option>
+                <option value="Grasas Saludables y Condimentos">Grasas Saludables y Condimentos</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="ingredients-inventory-list" class="inventory-grid" aria-live="polite">
+            <!-- Renderizado dinámico JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PANTALLA 3: RECETAS ==================== -->
+    <section id="panel-recetas" class="tab-panel" role="tabpanel" aria-labelledby="tab-desktop-recetas" hidden>
+      <div class="panel-intro">
+        <div>
+          <h1 class="panel-title">Inventario de recetas</h1>
+          <p class="panel-subtitle">Explora preparaciones equilibradas y registra nuevas recetas con su ficha nutricional y sanitaria.</p>
+        </div>
+        <span class="sync-badge" aria-live="polite">Sincronizado con Inicio</span>
+      </div>
+
+      <div class="inventory-layout">
+        <!-- Formulario simple para agregar receta -->
+        <aside class="surface-card form-card" aria-labelledby="heading-add-recipe">
+          <h2 id="heading-add-recipe" class="card-title">Agregar nueva receta</h2>
+          <p class="card-caption">Incluye ingredientes, pasos claros, aporte nutricional y cuidados de inocuidad.</p>
+
+          <form id="form-add-recipe" class="clean-form" novalidate>
+            <div class="form-field">
+              <label for="rec-name">Nombre de la receta <span class="req">*</span></label>
+              <input type="text" id="rec-name" name="name" required maxlength="80" placeholder="Ej. Bowl tibio de quinua y brócoli">
+            </div>
+
+            <div class="form-row-3">
+              <div class="form-field">
+                <label for="rec-category">Momento</label>
+                <select id="rec-category" name="category">
+                  <option value="Desayuno">Desayuno</option>
+                  <option value="Almuerzo">Almuerzo</option>
+                  <option value="Cena">Cena</option>
+                  <option value="Colación">Colación</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="rec-time">Tiempo (min)</label>
+                <input type="number" id="rec-time" name="time" min="5" max="240" value="20">
+              </div>
+              <div class="form-field">
+                <label for="rec-servings">Porciones</label>
+                <input type="number" id="rec-servings" name="servings" min="1" max="12" value="2">
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label>Ingredientes del inventario <span class="req">*</span></label>
+              <div id="rec-ingredient-selector" class="ingredient-chip-selector" role="group" aria-label="Seleccionar ingredientes de la receta">
+                <!-- Renderizado dinámico JS -->
+              </div>
+              <span class="field-hint">Selecciona uno o más ingredientes disponibles en tu catálogo.</span>
+            </div>
+
+            <div class="form-field">
+              <label for="rec-steps">Preparación (un paso por línea) <span class="req">*</span></label>
+              <textarea id="rec-steps" name="steps" rows="3" required placeholder="1. Lava y desinfecta los vegetales.&#10;2. Cocina al vapor durante 8 minutos.&#10;3. Sirve tibio con aceite de oliva."></textarea>
+            </div>
+
+            <div class="form-field">
+              <label for="rec-nutrition">Aporte nutricional y beneficio preventivo <span class="req">*</span></label>
+              <textarea id="rec-nutrition" name="nutrition" rows="2" required placeholder="Ej. Rica en fibra prebiótica, vitamina C y grasas monoinsaturadas que favorecen la salud cardiovascular."></textarea>
+            </div>
+
+            <div class="form-field">
+              <label for="rec-safety">Recomendaciones de inocuidad (una por línea) <span class="req">*</span></label>
+              <textarea id="rec-safety" name="safety" rows="2" required placeholder="Lavar bien todas las verduras.&#10;Cocinar completamente para evitar riesgos."></textarea>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-field">
+                <label for="rec-calories">Energía aprox. (kcal)</label>
+                <input type="number" id="rec-calories" name="calories" min="30" max="1500" value="280">
+              </div>
+              <div class="form-field">
+                <label for="rec-protein">Proteínas (g)</label>
+                <input type="number" id="rec-protein" name="protein" min="0" max="200" value="14">
+              </div>
+              <div class="form-field">
+                <label for="rec-carbs">Carbohidratos (g)</label>
+                <input type="number" id="rec-carbs" name="carbs" min="0" max="300" value="35">
+              </div>
+              <div class="form-field">
+                <label for="rec-fat">Grasas (g)</label>
+                <input type="number" id="rec-fat" name="fat" min="0" max="150" value="8">
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="rec-allergens">Alérgenos presentes</label>
+              <input type="text" id="rec-allergens" name="allergens" maxlength="100" placeholder="Ej. Huevo, lácteos o Ninguno relevante.">
+            </div>
+
+            <p id="rec-form-feedback" class="form-feedback" role="status" aria-live="polite"></p>
+
+            <button type="submit" class="btn-primary btn-full">
+              <svg viewBox="0 0 24 24" class="btn-icon" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              Guardar receta
+            </button>
+          </form>
+        </aside>
+
+        <!-- Lista completa de recetas -->
+        <div class="surface-card list-card" aria-labelledby="heading-list-recipes">
+          <div class="list-toolbar">
+            <div>
+              <h2 id="heading-list-recipes" class="card-title">Recetario completo (<span id="recipes-total-count">0</span>)</h2>
+              <p class="card-caption">Consulta todas las recetas registradas o abre su ficha técnica directamente en Inicio.</p>
+            </div>
+            <div class="toolbar-filters">
+              <label class="search-field" for="rec-inventory-search">
+                <span class="sr-only">Buscar en inventario de recetas</span>
+                <svg class="field-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m20 20-3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                <input type="search" id="rec-inventory-search" placeholder="Buscar receta..." autocomplete="off">
+              </label>
+              <select id="rec-category-filter" aria-label="Filtrar recetas por momento">
+                <option value="all">Todos los momentos</option>
+                <option value="Desayuno">Desayuno</option>
+                <option value="Almuerzo">Almuerzo</option>
+                <option value="Cena">Cena</option>
+                <option value="Colación">Colación</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="recipes-inventory-list" class="recipes-inventory-grid" aria-live="polite">
+            <!-- Renderizado dinámico JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PANTALLA 4: MÁS ==================== -->
+    <section id="panel-mas" class="tab-panel" role="tabpanel" aria-labelledby="tab-desktop-mas" hidden>
+      <div class="panel-intro">
+        <div>
+          <h1 class="panel-title">Saber más</h1>
+          <p class="panel-subtitle">Fundamentos de nutrición preventiva, claves de inocuidad alimentaria e información sobre ALIMEN-TEC.</p>
+        </div>
+      </div>
+
+      <div class="more-grid">
+        <!-- Aporte nutricional y educativo -->
+        <article class="surface-card edu-card edu-card--nutrition">
+          <div class="edu-card-head">
+            <span class="edu-icon-box edu-icon-box--green" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 20c4.5-2.5 7-6.5 7-11a7 7 0 0 0-14 0c0 4.5 2.5 8.5 7 11Z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 9v7m0-4 2.5-2M12 13.5 9.5 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </span>
+            <div>
+              <h2>Aporte nutricional y educativo</h2>
+              <p class="card-caption">Nutrición, Dietoterapia y orientación alimentaria</p>
+            </div>
+          </div>
+          <p class="about-paragraph">
+            <strong>ALIMEN-TEC</strong> se relaciona con Nutrición y Dietoterapia porque promueve el uso de alimentos variados y permite conocer, de manera orientativa, el aporte nutricional de las preparaciones. También incluye mensajes educativos sobre la combinación de grupos de alimentos, el tamaño de las porciones y la importancia de una alimentación equilibrada.
+          </p>
+          <p class="about-paragraph" style="margin-bottom:0;">
+            La información nutricional se calcula a partir de ingredientes y cantidades definidas, y se presenta como estimación por porción. La aplicación <strong>no diagnostica, no prescribe dietas terapéuticas y no reemplaza la orientación individual de un profesional de nutrición</strong>.
+          </p>
+        </article>
+
+        <!-- Beneficios esperados -->
+        <article class="surface-card edu-card edu-card--benefits">
+          <div class="edu-card-head">
+            <span class="edu-icon-box edu-icon-box--green" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M9 12.5 11.2 15 15.5 9.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+            </span>
+            <div>
+              <h2>Beneficios esperados</h2>
+              <p class="card-caption">Impacto práctico en el hogar y la salud preventiva</p>
+            </div>
+          </div>
+          <ul class="edu-list">
+            <li>Mejor aprovechamiento de los alimentos disponibles en el hogar.</li>
+            <li>Menor probabilidad de que los productos queden olvidados hasta deteriorarse.</li>
+            <li>Apoyo para organizar las comidas y las compras.</li>
+            <li>Ahorro potencial al reducir compras duplicadas o innecesarias.</li>
+            <li>Mayor variedad de preparaciones a partir de ingredientes conocidos.</li>
+            <li>Acceso sencillo a información nutricional y consejos de conservación.</li>
+          </ul>
+        </article>
+
+        <!-- Recomendaciones -->
+        <article class="surface-card edu-card edu-card--prevention edu-card--full">
+          <div class="edu-card-head">
+            <span class="edu-icon-box edu-icon-box--amber" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 3 4 7v5c0 5 3.4 8.8 8 10 4.6-1.2 8-5 8-10V7l-8-4Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <div>
+              <h2>Recomendaciones</h2>
+              <p class="card-caption">Guía esencial de uso seguro e inocuidad alimentaria</p>
+            </div>
+          </div>
+          <div class="recommendations-grid">
+            <div class="rec-tip-card">
+              <h3>Revisa el alimento antes de usarlo</h3>
+              <p>Verifica su aspecto, olor y conservación; una fecha no garantiza que sea seguro.</p>
+            </div>
+            <div class="rec-tip-card">
+              <h3>Usa primero lo que ya tienes</h3>
+              <p>Prioriza ingredientes próximos a vencer y compra solo lo que te falte.</p>
+            </div>
+            <div class="rec-tip-card">
+              <h3>Cuida la higiene</h3>
+              <p>Lava, manipula y cocina bien los alimentos para evitar riesgos.</p>
+            </div>
+            <div class="rec-tip-card">
+              <h3>Atento a alergias y porciones</h3>
+              <p>Revisa ingredientes sensibles; los datos nutricionales son aproximados y orientativos, no reemplazan a un profesional.</p>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Pie de página educativo -->
+  <footer class="app-footer" role="contentinfo">
+    <div class="footer-inner">
+      <p class="footer-edu">
+        <strong>Nota de educación sanitaria:</strong> La información nutricional y las fichas técnicas de ALIMEN-TEC tienen fines educativos y preventivos; no sustituyen la valoración de un profesional de la salud o nutricionista clínico.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Barra de navegación inferior fija para el Móvil -->
+  <nav class="mobile-bottom-nav" aria-label="Navegación móvil inferior">
+    <button type="button" class="mobile-nav-btn is-active" data-tab="inicio" aria-label="Ir a Inicio" aria-current="page">
+      <svg class="mobile-nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1v-9.5Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>
+      <span>Inicio</span>
+    </button>
+    <button type="button" class="mobile-nav-btn" data-tab="ingredientes" aria-label="Ir a Ingredientes">
+      <svg class="mobile-nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="18.5" cy="17" r="2.5" fill="none" stroke="currentColor" stroke-width="1.9"/></svg>
+      <span>Ingredientes</span>
+    </button>
+    <button type="button" class="mobile-nav-btn" data-tab="recetas" aria-label="Ir a Recetas">
+      <svg class="mobile-nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h11a2 2 0 0 1 2 2v13a1 1 0 0 1-1 1H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M8.5 9h7M8.5 13h7M8.5 17h4.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+      <span>Recetas</span>
+    </button>
+    <button type="button" class="mobile-nav-btn" data-tab="mas" aria-label="Ir a Saber más">
+      <svg class="mobile-nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M12 10.5v5.5M12 7.5h.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <span>Saber más</span>
+    </button>
+  </nav>
+
+  <script src="js/data.js" defer></script>
+  <script src="js/storage.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>
